@@ -1,0 +1,19 @@
+@host = http://localhost:5113
+
+### Send telemetry
+POST {{host}}/telemetry
+Content-Type: application/json
+
+{
+  "clientId": "pc-101",
+  "timestamp": "2025-01-28T12:00:00Z",
+  "cpuUsage": 92,
+  "memoryUsage": 75,
+  "diskErrors": 2,
+  "networkLatency": 180
+}
+
+###
+
+### Get diagnostics
+GET {{host}}/diagnostics/pc-101
